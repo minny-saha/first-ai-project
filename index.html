@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Railwatch | Intelligent Railway Scheduling & Delay Prediction</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>🚂 Railwatch Control Center</h1>
+    <p>Intelligent Single-Track Railway Scheduling & Delay Prediction System</p>
+  </header>
+
+  <main class="dashboard">
+    <!-- Left Panel: Controls & Simulation Inputs -->
+    <section class="panel controls">
+      <h2>Scenario & Disruption Controls</h2>
+      
+      <label for="scenarioSelect">Corridor Scenario</label>
+      <select id="scenarioSelect">
+        <option value="winter">Winter Night — Mountain Line (Active)</option>
+        <option value="monsoon">Monsoon Heavy Rain — Coastal Track</option>
+        <option value="peak">Peak Freight & Express Traffic</option>
+      </select>
+
+      <label for="weatherDelay">Weather / Ice Headway Penalty (mins)</label>
+      <input type="number" id="weatherDelay" value="5" min="0" max="60">
+
+      <label for="disruptedTrain">Simulate Extra Delay on Train</label>
+      <select id="disruptedTrain">
+        <option value="none">None (Normal Baseline)</option>
+        <option value="Medical-Relief">Medical-Relief (+15 min)</option>
+        <option value="Snowplough">Snowplough (+20 min)</option>
+        <option value="Night-Sleeper">Night-Sleeper (+25 min)</option>
+      </select>
+
+      <button id="optimizeBtn">⚡ Run Schedule & Predict Delays</button>
+    </section>
+
+    <!-- Right Panel: Route Map, KPI Metrics & Live Timetable -->
+    <section class="results-area">
+      
+      <!-- Route & Passing Loops Visual -->
+      <div class="panel">
+        <h2>Corridor Topology & Passing Loops</h2>
+        <div class="route-track" id="routeTrack">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+
+      <!-- Delay Prediction & Optimization Metrics -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span>Priority-First Weighted Delay</span>
+          <h3 id="priorityDelay" class="text-danger">--</h3>
+        </div>
+        <div class="kpi-card">
+          <span>AI-Optimised Weighted Delay</span>
+          <h3 id="optimisedDelay" class="text-success">--</h3>
+        </div>
+        <div class="kpi-card">
+          <span>Total Delay Saved</span>
+          <h3 id="delaySaved" class="text-accent">--</h3>
+        </div>
+      </div>
+
+      <!-- Train Schedule & Delay Prediction Table -->
+      <div class="panel">
+        <h2>Optimised Train Timetable & Predicted Delays</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Train Name</th>
+              <th>Route</th>
+              <th>Priority</th>
+              <th>Scheduled Dep.</th>
+              <th>Predicted Delay</th>
+              <th>Loop Action / Status</th>
+            </tr>
+          </thead>
+          <tbody id="timetableBody">
+            <!-- Rows injected by JavaScript -->
+          </tbody>
+        </table>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
